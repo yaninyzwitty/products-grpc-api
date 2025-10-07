@@ -4,7 +4,7 @@
 // - protoc             (unknown)
 // source: products/v1/products.proto
 
-package v1
+package productsv1
 
 import (
 	context "context"
@@ -19,11 +19,11 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	ProductService_CreateProduct_FullMethodName = "/ProductService/CreateProduct"
-	ProductService_GetProduct_FullMethodName    = "/ProductService/GetProduct"
-	ProductService_ListProducts_FullMethodName  = "/ProductService/ListProducts"
-	ProductService_UpdateProduct_FullMethodName = "/ProductService/UpdateProduct"
-	ProductService_DeleteProduct_FullMethodName = "/ProductService/DeleteProduct"
+	ProductService_CreateProduct_FullMethodName = "/products.v1.ProductService/CreateProduct"
+	ProductService_GetProduct_FullMethodName    = "/products.v1.ProductService/GetProduct"
+	ProductService_ListProducts_FullMethodName  = "/products.v1.ProductService/ListProducts"
+	ProductService_UpdateProduct_FullMethodName = "/products.v1.ProductService/UpdateProduct"
+	ProductService_DeleteProduct_FullMethodName = "/products.v1.ProductService/DeleteProduct"
 )
 
 // ProductServiceClient is the client API for ProductService service.
@@ -254,7 +254,7 @@ func _ProductService_DeleteProduct_Handler(srv interface{}, ctx context.Context,
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
 var ProductService_ServiceDesc = grpc.ServiceDesc{
-	ServiceName: "ProductService",
+	ServiceName: "products.v1.ProductService",
 	HandlerType: (*ProductServiceServer)(nil),
 	Methods: []grpc.MethodDesc{
 		{
