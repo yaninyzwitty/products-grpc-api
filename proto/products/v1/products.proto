@@ -1,0 +1,113 @@
+syntax = "proto3";
+import "google/protobuf/timestamp.proto";
+import "google/protobuf/field_mask.proto";
+
+
+
+message Product {
+    string name = 1;
+    string id = 2;
+    string description = 3;
+    double price = 4;
+    uint32 stock_quantity = 5;
+    repeated string tags = 6;
+    string image_url = 7;
+    google.protobuf.Timestamp created_at = 8;
+    google.protobuf.Timestamp updated_at = 9;
+    string currency = 10;
+}
+
+
+
+
+message CreateProductRequest {
+  string name = 1;
+  string description = 2;
+  double price = 3;
+  string currency = 4;
+  int32 stock_quantity = 5;
+  repeated string tags = 6;
+  string image_url = 7;
+}
+
+message CreateProductResponse {
+  Product product = 1;
+}
+
+message GetProductRequest {
+  string id = 1;
+}
+
+
+message GetProductResponse {
+  Product product = 1;
+}
+
+message ListProductsRequest {
+  // Optional: filter or search keyword
+  string query = 1;
+
+  // Number of items to return
+  int32 limit = 2;
+
+  // Cursor for pagination — represents the "last seen" product
+  string cursor = 3;
+
+  // Sort direction: "asc" or "desc"
+  string order = 4;
+}
+
+
+
+message ListProductsResponse {
+  repeated Product products = 1;
+
+  // Cursor to fetch the next page
+  string next_cursor = 2;
+
+  // True if there are more results
+  bool has_more = 3;
+}
+
+
+
+message UpdateProductRequest {
+  // The product with updated values
+  Product product = 1;
+
+  // The list of fields to update, e.g. "name,price"
+  google.protobuf.FieldMask update_mask = 2;
+}
+
+
+
+message UpdateProductResponse {
+  Product product = 1;
+}
+
+message DeleteProductRequest {
+  string id = 1;
+}
+
+message DeleteProductResponse {
+  bool success = 1;
+}
+
+
+
+service ProductService {
+  // Create a new product
+  rpc CreateProduct(CreateProductRequest) returns (CreateProductResponse);
+
+  // Get a product by ID
+  rpc GetProduct(GetProductRequest) returns (GetProductResponse);
+
+  // List all products with pagination
+  rpc ListProducts(ListProductsRequest) returns (ListProductsResponse);
+
+  // Update an existing product
+  rpc UpdateProduct(UpdateProductRequest) returns (UpdateProductResponse);
+
+  // Delete a product by ID
+  rpc DeleteProduct(DeleteProductRequest) returns (DeleteProductResponse);
+}
