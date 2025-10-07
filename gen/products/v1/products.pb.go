@@ -4,7 +4,7 @@
 // 	protoc        (unknown)
 // source: products/v1/products.proto
 
-package v1
+package productsv1
 
 import (
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
@@ -687,7 +687,7 @@ var File_products_v1_products_proto protoreflect.FileDescriptor
 
 const file_products_v1_products_proto_rawDesc = "" +
 	"\n" +
-	"\x1aproducts/v1/products.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a google/protobuf/field_mask.proto\"\xcf\x02\n" +
+	"\x1aproducts/v1/products.proto\x12\vproducts.v1\x1a\x1fgoogle/protobuf/timestamp.proto\x1a google/protobuf/field_mask.proto\"\xcf\x02\n" +
 	"\aProduct\x12\x12\n" +
 	"\x04name\x18\x01 \x01(\tR\x04name\x12\x0e\n" +
 	"\x02id\x18\x02 \x01(\tR\x02id\x12 \n" +
@@ -709,40 +709,41 @@ const file_products_v1_products_proto_rawDesc = "" +
 	"\bcurrency\x18\x04 \x01(\tR\bcurrency\x12%\n" +
 	"\x0estock_quantity\x18\x05 \x01(\x05R\rstockQuantity\x12\x12\n" +
 	"\x04tags\x18\x06 \x03(\tR\x04tags\x12\x1b\n" +
-	"\timage_url\x18\a \x01(\tR\bimageUrl\";\n" +
-	"\x15CreateProductResponse\x12\"\n" +
-	"\aproduct\x18\x01 \x01(\v2\b.ProductR\aproduct\"#\n" +
+	"\timage_url\x18\a \x01(\tR\bimageUrl\"G\n" +
+	"\x15CreateProductResponse\x12.\n" +
+	"\aproduct\x18\x01 \x01(\v2\x14.products.v1.ProductR\aproduct\"#\n" +
 	"\x11GetProductRequest\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\"8\n" +
-	"\x12GetProductResponse\x12\"\n" +
-	"\aproduct\x18\x01 \x01(\v2\b.ProductR\aproduct\"o\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\"D\n" +
+	"\x12GetProductResponse\x12.\n" +
+	"\aproduct\x18\x01 \x01(\v2\x14.products.v1.ProductR\aproduct\"o\n" +
 	"\x13ListProductsRequest\x12\x14\n" +
 	"\x05query\x18\x01 \x01(\tR\x05query\x12\x14\n" +
 	"\x05limit\x18\x02 \x01(\x05R\x05limit\x12\x16\n" +
 	"\x06cursor\x18\x03 \x01(\tR\x06cursor\x12\x14\n" +
-	"\x05order\x18\x04 \x01(\tR\x05order\"x\n" +
-	"\x14ListProductsResponse\x12$\n" +
-	"\bproducts\x18\x01 \x03(\v2\b.ProductR\bproducts\x12\x1f\n" +
+	"\x05order\x18\x04 \x01(\tR\x05order\"\x84\x01\n" +
+	"\x14ListProductsResponse\x120\n" +
+	"\bproducts\x18\x01 \x03(\v2\x14.products.v1.ProductR\bproducts\x12\x1f\n" +
 	"\vnext_cursor\x18\x02 \x01(\tR\n" +
 	"nextCursor\x12\x19\n" +
-	"\bhas_more\x18\x03 \x01(\bR\ahasMore\"w\n" +
-	"\x14UpdateProductRequest\x12\"\n" +
-	"\aproduct\x18\x01 \x01(\v2\b.ProductR\aproduct\x12;\n" +
+	"\bhas_more\x18\x03 \x01(\bR\ahasMore\"\x83\x01\n" +
+	"\x14UpdateProductRequest\x12.\n" +
+	"\aproduct\x18\x01 \x01(\v2\x14.products.v1.ProductR\aproduct\x12;\n" +
 	"\vupdate_mask\x18\x02 \x01(\v2\x1a.google.protobuf.FieldMaskR\n" +
-	"updateMask\";\n" +
-	"\x15UpdateProductResponse\x12\"\n" +
-	"\aproduct\x18\x01 \x01(\v2\b.ProductR\aproduct\"&\n" +
+	"updateMask\"G\n" +
+	"\x15UpdateProductResponse\x12.\n" +
+	"\aproduct\x18\x01 \x01(\v2\x14.products.v1.ProductR\aproduct\"&\n" +
 	"\x14DeleteProductRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\"1\n" +
 	"\x15DeleteProductResponse\x12\x18\n" +
-	"\asuccess\x18\x01 \x01(\bR\asuccess2\xc4\x02\n" +
-	"\x0eProductService\x12>\n" +
-	"\rCreateProduct\x12\x15.CreateProductRequest\x1a\x16.CreateProductResponse\x125\n" +
+	"\asuccess\x18\x01 \x01(\bR\asuccess2\xbc\x03\n" +
+	"\x0eProductService\x12V\n" +
+	"\rCreateProduct\x12!.products.v1.CreateProductRequest\x1a\".products.v1.CreateProductResponse\x12M\n" +
 	"\n" +
-	"GetProduct\x12\x12.GetProductRequest\x1a\x13.GetProductResponse\x12;\n" +
-	"\fListProducts\x12\x14.ListProductsRequest\x1a\x15.ListProductsResponse\x12>\n" +
-	"\rUpdateProduct\x12\x15.UpdateProductRequest\x1a\x16.UpdateProductResponse\x12>\n" +
-	"\rDeleteProduct\x12\x15.DeleteProductRequest\x1a\x16.DeleteProductResponseBLB\rProductsProtoP\x01Z9github.com/yaninyzwitty/products-grpc-api/gen/products/v1b\x06proto3"
+	"GetProduct\x12\x1e.products.v1.GetProductRequest\x1a\x1f.products.v1.GetProductResponse\x12S\n" +
+	"\fListProducts\x12 .products.v1.ListProductsRequest\x1a!.products.v1.ListProductsResponse\x12V\n" +
+	"\rUpdateProduct\x12!.products.v1.UpdateProductRequest\x1a\".products.v1.UpdateProductResponse\x12V\n" +
+	"\rDeleteProduct\x12!.products.v1.DeleteProductRequest\x1a\".products.v1.DeleteProductResponseB\xb3\x01\n" +
+	"\x0fcom.products.v1B\rProductsProtoP\x01ZDgithub.com/yaninyzwitty/products-grpc-api/gen/products/v1;productsv1\xa2\x02\x03PXX\xaa\x02\vProducts.V1\xca\x02\vProducts\\V1\xe2\x02\x17Products\\V1\\GPBMetadata\xea\x02\fProducts::V1b\x06proto3"
 
 var (
 	file_products_v1_products_proto_rawDescOnce sync.Once
@@ -758,39 +759,39 @@ func file_products_v1_products_proto_rawDescGZIP() []byte {
 
 var file_products_v1_products_proto_msgTypes = make([]protoimpl.MessageInfo, 11)
 var file_products_v1_products_proto_goTypes = []any{
-	(*Product)(nil),               // 0: Product
-	(*CreateProductRequest)(nil),  // 1: CreateProductRequest
-	(*CreateProductResponse)(nil), // 2: CreateProductResponse
-	(*GetProductRequest)(nil),     // 3: GetProductRequest
-	(*GetProductResponse)(nil),    // 4: GetProductResponse
-	(*ListProductsRequest)(nil),   // 5: ListProductsRequest
-	(*ListProductsResponse)(nil),  // 6: ListProductsResponse
-	(*UpdateProductRequest)(nil),  // 7: UpdateProductRequest
-	(*UpdateProductResponse)(nil), // 8: UpdateProductResponse
-	(*DeleteProductRequest)(nil),  // 9: DeleteProductRequest
-	(*DeleteProductResponse)(nil), // 10: DeleteProductResponse
+	(*Product)(nil),               // 0: products.v1.Product
+	(*CreateProductRequest)(nil),  // 1: products.v1.CreateProductRequest
+	(*CreateProductResponse)(nil), // 2: products.v1.CreateProductResponse
+	(*GetProductRequest)(nil),     // 3: products.v1.GetProductRequest
+	(*GetProductResponse)(nil),    // 4: products.v1.GetProductResponse
+	(*ListProductsRequest)(nil),   // 5: products.v1.ListProductsRequest
+	(*ListProductsResponse)(nil),  // 6: products.v1.ListProductsResponse
+	(*UpdateProductRequest)(nil),  // 7: products.v1.UpdateProductRequest
+	(*UpdateProductResponse)(nil), // 8: products.v1.UpdateProductResponse
+	(*DeleteProductRequest)(nil),  // 9: products.v1.DeleteProductRequest
+	(*DeleteProductResponse)(nil), // 10: products.v1.DeleteProductResponse
 	(*timestamppb.Timestamp)(nil), // 11: google.protobuf.Timestamp
 	(*fieldmaskpb.FieldMask)(nil), // 12: google.protobuf.FieldMask
 }
 var file_products_v1_products_proto_depIdxs = []int32{
-	11, // 0: Product.created_at:type_name -> google.protobuf.Timestamp
-	11, // 1: Product.updated_at:type_name -> google.protobuf.Timestamp
-	0,  // 2: CreateProductResponse.product:type_name -> Product
-	0,  // 3: GetProductResponse.product:type_name -> Product
-	0,  // 4: ListProductsResponse.products:type_name -> Product
-	0,  // 5: UpdateProductRequest.product:type_name -> Product
-	12, // 6: UpdateProductRequest.update_mask:type_name -> google.protobuf.FieldMask
-	0,  // 7: UpdateProductResponse.product:type_name -> Product
-	1,  // 8: ProductService.CreateProduct:input_type -> CreateProductRequest
-	3,  // 9: ProductService.GetProduct:input_type -> GetProductRequest
-	5,  // 10: ProductService.ListProducts:input_type -> ListProductsRequest
-	7,  // 11: ProductService.UpdateProduct:input_type -> UpdateProductRequest
-	9,  // 12: ProductService.DeleteProduct:input_type -> DeleteProductRequest
-	2,  // 13: ProductService.CreateProduct:output_type -> CreateProductResponse
-	4,  // 14: ProductService.GetProduct:output_type -> GetProductResponse
-	6,  // 15: ProductService.ListProducts:output_type -> ListProductsResponse
-	8,  // 16: ProductService.UpdateProduct:output_type -> UpdateProductResponse
-	10, // 17: ProductService.DeleteProduct:output_type -> DeleteProductResponse
+	11, // 0: products.v1.Product.created_at:type_name -> google.protobuf.Timestamp
+	11, // 1: products.v1.Product.updated_at:type_name -> google.protobuf.Timestamp
+	0,  // 2: products.v1.CreateProductResponse.product:type_name -> products.v1.Product
+	0,  // 3: products.v1.GetProductResponse.product:type_name -> products.v1.Product
+	0,  // 4: products.v1.ListProductsResponse.products:type_name -> products.v1.Product
+	0,  // 5: products.v1.UpdateProductRequest.product:type_name -> products.v1.Product
+	12, // 6: products.v1.UpdateProductRequest.update_mask:type_name -> google.protobuf.FieldMask
+	0,  // 7: products.v1.UpdateProductResponse.product:type_name -> products.v1.Product
+	1,  // 8: products.v1.ProductService.CreateProduct:input_type -> products.v1.CreateProductRequest
+	3,  // 9: products.v1.ProductService.GetProduct:input_type -> products.v1.GetProductRequest
+	5,  // 10: products.v1.ProductService.ListProducts:input_type -> products.v1.ListProductsRequest
+	7,  // 11: products.v1.ProductService.UpdateProduct:input_type -> products.v1.UpdateProductRequest
+	9,  // 12: products.v1.ProductService.DeleteProduct:input_type -> products.v1.DeleteProductRequest
+	2,  // 13: products.v1.ProductService.CreateProduct:output_type -> products.v1.CreateProductResponse
+	4,  // 14: products.v1.ProductService.GetProduct:output_type -> products.v1.GetProductResponse
+	6,  // 15: products.v1.ProductService.ListProducts:output_type -> products.v1.ListProductsResponse
+	8,  // 16: products.v1.ProductService.UpdateProduct:output_type -> products.v1.UpdateProductResponse
+	10, // 17: products.v1.ProductService.DeleteProduct:output_type -> products.v1.DeleteProductResponse
 	13, // [13:18] is the sub-list for method output_type
 	8,  // [8:13] is the sub-list for method input_type
 	8,  // [8:8] is the sub-list for extension type_name

@@ -1,0 +1,28 @@
+admin_token: "super-secret-token"
+
+analytics_collector_api_token: "abc123"
+analytics_collector_host: "https://analytics.example.com"
+
+clickhouse_connection_string: "tcp://clickhouse:9000?username=default&password="
+
+dns_port: 5353
+
+local_cluster_endpoint: "http://127.0.0.1:8080"
+local_cluster_token: "cluster-secret-token"
+
+nomad_address: "http://localhost:4646"
+nomad_token: "nomad-secret"
+
+postgres_connection_string: "psql 'postgresql://neondb_owner:npg_cR79MBXbpmrs@ep-noisy-sky-adi1szmg-pooler.c-2.us-east-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require'"
+
+posthog_api_key: "phc_example_key"
+
+redis_url: "redis://localhost:6379"
+redis_cluster_url: "redis://cluster-node:7000"
+
+sandbox_access_token_hash_seed: "seed123"
+supabase_jwt_secrets:
+  - "jwt_secret_1"
+  - "jwt_secret_2"
+
+template_manager_host: "http://template-service:8000"
